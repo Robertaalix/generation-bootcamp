@@ -16,8 +16,7 @@ export class Stack<Type> implements stackInterface<Type> {
     constructor() { }
 
     isEmpty(): boolean {
-        let result = this.StackData.length <= 0;
-        return result;
+        return this.StackData.length === 0;
     }
 
     push(dataItem: Type): void {
@@ -26,20 +25,22 @@ export class Stack<Type> implements stackInterface<Type> {
 
     pop(): Type | undefined {
         if (this.isEmpty()) {
-            console.log("A fila está vazia");
-            return;
-        } else {
-            var element = this.StackData.pop();
-            return element;
+            console.log("A pilha está vazia!");
+            return undefined;
         }
+        return this.StackData.pop();
     }
 
     count(): number {
-        let len = this.StackData.length;
-        return len;
+        return this.StackData.length;
     }
 
     printStack(): void {
+        if (this.isEmpty()) {
+            console.log("A pilha está vazia!");
+            return;
+        }
+        // imprime do topo para a base
         for (let i = this.StackData.length - 1; i >= 0; i--) {
             console.log(this.StackData[i]);
         }
@@ -47,24 +48,17 @@ export class Stack<Type> implements stackInterface<Type> {
 
     peek(): Type | undefined {
         if (this.isEmpty()) {
-            console.log("A fila está vazia");
-            return;
-        } else {
-            var element = this.StackData[this.StackData.length - 1];
-            return element;
+            console.log("A pilha está vazia!");
+            return undefined;
         }
+        return this.StackData[this.StackData.length - 1];
     }
 
     contains(dataItem: Type): boolean {
-        if (this.StackData.includes(dataItem)) {
-            return true;
-        } else {
-            return false;
-        }
+        return this.StackData.includes(dataItem);
     }
 
     clear(): void {
-        this.StackData.length = 0;
+        this.StackData = [];
     }
-
 }
